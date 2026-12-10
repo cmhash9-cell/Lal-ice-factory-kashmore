@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b6b67">
+<meta name="description" content="Lal Ice Kashmore ice factory sales and monthly accounts.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>Lal Ice Kashmore – Accounts</title>
 <style>
 :root{--teal:#0b6b67;--dark:#123b3a;--bg:#f2f7f6;--card:#fff;--muted:#667775;--line:#dce8e6;--red:#b42318}
@@ -128,4 +131,5 @@ document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()
 ['saleDate','payDate','billDate'].forEach(id=>$(id).value=today);$('billMonth').value=month;$('dashMonth').value=month;$('salesMonth').value=month;$('reportMonth').value=month;
 let yr=new Date().getFullYear();$('reportYear').innerHTML=Array.from({length:8},(_,i)=>'<option>'+(yr-i)+'</option>').join('');
 render();
-</script></body></html>
+</script><script>if ("serviceWorker" in navigator && location.protocol === "https:") { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(err => console.log(err))); }</script>
+</body></html>
