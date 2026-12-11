@@ -3,133 +3,155 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b6b67">
-<meta name="description" content="Lal Ice Kashmore ice factory sales and monthly accounts.">
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="description" content="Lal Ice Kashmore ice factory accounts">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>Lal Ice Kashmore – Accounts</title>
 <style>
 :root{--teal:#0b6b67;--dark:#123b3a;--bg:#f2f7f6;--card:#fff;--muted:#667775;--line:#dce8e6;--red:#b42318}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px system-ui,-apple-system,Segoe UI,sans-serif;color:#173331}
-header{background:linear-gradient(120deg,var(--dark),var(--teal));color:white;padding:22px 16px 18px}
-header h1{font-size:23px;margin:0}header p{margin:5px 0 0;opacity:.85}
-main{max-width:980px;margin:auto;padding:14px}
-nav{display:flex;gap:7px;overflow:auto;padding:3px 0 12px}
+header{background:linear-gradient(120deg,var(--dark),var(--teal));color:white;padding:20px 16px}
+.headrow{display:flex;justify-content:space-between;align-items:center;gap:12px}header h1{font-size:23px;margin:0}header p{margin:5px 0 0;opacity:.85}
+#langBtn{background:white;color:var(--teal);border:0;border-radius:9px;padding:10px 14px;font-weight:750}
+main{max-width:1050px;margin:auto;padding:14px}nav{display:flex;gap:7px;overflow:auto;padding:3px 0 12px}
 nav button{white-space:nowrap;border:1px solid var(--line);background:white;color:var(--dark);border-radius:10px;padding:10px 13px;font-weight:650}
 nav button.active{background:var(--teal);color:white;border-color:var(--teal)}
-section{display:none}section.active{display:block}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:13px}
+section{display:none}section.active{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:13px}
 .card,.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 2px 8px #123b3a0a}
-.metric small{color:var(--muted);display:block}.metric strong{font-size:21px;display:block;margin-top:5px}
+.metric small{color:var(--muted);display:block}.metric strong{font-size:20px;display:block;margin-top:5px}
 h2{font-size:18px;margin:7px 0 12px}h3{font-size:16px;margin:0 0 10px}
 form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:11px}
 label{font-size:13px;font-weight:650;color:#405956;display:block;margin-bottom:5px}
 input,select,textarea{width:100%;padding:11px;border:1px solid #cbdad7;border-radius:9px;background:white;font:inherit;color:#173331}
-input:focus,select:focus{outline:2px solid #8bc9c3;border-color:var(--teal)}
-.full{grid-column:1/-1}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 button.primary,.actions button{border:0;border-radius:9px;padding:11px 15px;background:var(--teal);color:white;font-weight:700}
-button.secondary{background:#e7f1ef;color:var(--dark)}
-button.danger{background:#fff0ef;color:var(--red)}
-.note{color:var(--muted);font-size:12px;margin-top:8px}
-.tablewrap{overflow:auto;margin-top:12px}table{border-collapse:collapse;width:100%;min-width:570px;background:white}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:13px}th{background:#edf5f3;color:#36524f}
-.right{text-align:right}.positive{color:#087443;font-weight:700}.negative{color:var(--red);font-weight:700}
+button.secondary{background:#e7f1ef;color:var(--dark)}.note{color:var(--muted);font-size:12px;margin-top:8px}
+.tablewrap{overflow:auto;margin-top:12px}table{border-collapse:collapse;width:100%;min-width:570px;background:white}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:13px}th{background:#edf5f3;color:#36524f}
+.empty{color:var(--muted);padding:16px;text-align:center}.smallbtn{padding:6px 9px;border:0;border-radius:7px;background:#edf5f3;color:#164b47;font-weight:650}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.filters>*{flex:1;min-width:135px}
-.empty{color:var(--muted);padding:16px;text-align:center}
-.smallbtn{padding:6px 9px;border:0;border-radius:7px;background:#edf5f3;color:#164b47;font-weight:650}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
-@media(max-width:500px){header h1{font-size:20px}main{padding:10px}.card,.panel{padding:12px}}
+[dir=rtl] body{text-align:right}[dir=rtl] th,[dir=rtl] td{text-align:right}[dir=rtl] nav{direction:rtl}
+[dir=rtl] input,[dir=rtl] select{text-align:right}
+@media(max-width:500px){header h1{font-size:19px}main{padding:10px}.card,.panel{padding:12px}}
 </style></head>
 <body>
-<header><h1>🧊 Lal Ice Kashmore</h1><p>Ice Factory Sales & Monthly Accounts</p></header>
+<header><div class="headrow"><div><h1>🧊 Lal Ice Kashmore</h1><p data-i18n="subtitle">Ice Factory Sales & Monthly Accounts</p></div><button id="langBtn" onclick="toggleLanguage()">اردو</button></div></header>
 <main>
-<nav>
-<button class="active" data-tab="dashboard">Dashboard</button><button data-tab="sales">New Sale</button><button data-tab="payments">Payments</button><button data-tab="bills">Electricity Bills</button><button data-tab="reports">Reports</button><button data-tab="dealers">Dealers</button><button data-tab="backup">Backup</button>
+<nav id="tabs">
+<button class="active" data-tab="dashboard" data-i18n="dashboard">Dashboard</button>
+<button data-tab="sales" data-i18n="sales">New Sale</button>
+<button data-tab="payments" data-i18n="payments">Payments</button>
+<button data-tab="bills" data-i18n="bills">Electricity Bills</button>
+<button data-tab="expenses" data-i18n="expenses">Expenses</button>
+<button data-tab="reports" data-i18n="reports">Reports</button>
+<button data-tab="dealers" data-i18n="dealers">Dealers</button>
+<button data-tab="backup" data-i18n="backup">Backup</button>
 </nav>
-<section id="dashboard" class="active">
-<div class="filters"><input type="month" id="dashMonth"></div>
-<div class="grid" id="metrics"></div>
-<div class="panel"><h3>Recent Sales</h3><div id="recentSales"></div></div>
-</section>
-<section id="sales">
-<div class="panel"><h2>Record Ice Sale</h2>
+
+<section id="dashboard" class="active"><div class="filters"><input type="month" id="dashMonth" aria-label="Dashboard month"></div><div class="grid" id="metrics"></div><div class="panel"><h3 data-i18n="recentSales">Recent Sales</h3><div id="recentSales"></div></div></section>
+
+<section id="sales"><div class="panel"><h2 data-i18n="recordSale">Record Ice Sale</h2>
 <form id="saleForm">
-<div><label>Date</label><input type="date" id="saleDate" required></div>
-<div><label>Customer / Dealer name</label><input id="salePerson" list="dealerList" placeholder="Enter person or dealer" required><datalist id="dealerList"></datalist></div>
-<div><label>Ice type</label><select id="saleType"><option>Ice Can</option><option>Ice Block</option></select></div>
-<div><label>Quantity (cans / blocks)</label><input type="number" id="saleQty" min="0.01" step="0.01" required></div>
-<div><label>Rate per unit (Rs.)</label><input type="number" id="saleRate" min="0" step="0.01" required></div>
-<div><label>Payment received now (Rs.)</label><input type="number" id="salePaid" min="0" step="0.01" value="0"></div>
-<div class="full"><label>Notes (optional)</label><input id="saleNote" placeholder="Vehicle, delivery details, etc."></div>
-</form><div class="actions"><button class="primary" onclick="addSale()">Save Sale</button></div>
-<p class="note">Total = quantity × rate. Any unpaid amount is added to that customer's balance.</p></div>
-<div class="panel" style="margin-top:12px"><h3>Sales History</h3><div class="filters"><input type="month" id="salesMonth"><input id="salesSearch" placeholder="Search customer / dealer"></div><div id="salesTable"></div></div>
-</section>
-<section id="payments">
-<div class="panel"><h2>Receive Customer Payment</h2><form id="paymentForm">
-<div><label>Date</label><input type="date" id="payDate" required></div>
-<div><label>Customer / Dealer</label><input id="payPerson" list="dealerList" required placeholder="Customer name"></div>
-<div><label>Amount received (Rs.)</label><input type="number" id="payAmount" min="0.01" step="0.01" required></div>
-<div><label>Details (optional)</label><input id="payNote" placeholder="Cash / bank / reference"></div>
-</form><div class="actions"><button class="primary" onclick="addPayment()">Save Payment</button></div></div>
-<div class="panel" style="margin-top:12px"><h3>Payment History</h3><div id="paymentsTable"></div></div>
-</section>
-<section id="bills">
-<div class="panel"><h2>Electricity Bill / Expense</h2><form>
-<div><label>Bill date</label><input type="date" id="billDate" required></div>
-<div><label>Month</label><input type="month" id="billMonth" required></div>
-<div><label>Electricity bill amount (Rs.)</label><input type="number" id="billAmount" min="0" step="0.01" required></div>
-<div><label>Bill reference (optional)</label><input id="billRef" placeholder="Reference / meter number"></div>
-</form><div class="actions"><button class="primary" onclick="addBill()">Save Bill</button></div></div>
-<div class="panel" style="margin-top:12px"><h3>Electricity Bills</h3><div id="billsTable"></div></div>
-</section>
-<section id="reports">
-<div class="panel"><h2>Monthly & Yearly Income Report</h2><div class="filters"><div><label>Select month</label><input type="month" id="reportMonth"></div><div><label>Select year</label><select id="reportYear"></select></div></div><div id="reportContent"></div></div>
-<div class="panel" style="margin-top:12px"><h3>Customer / Dealer Balances</h3><div id="balancesTable"></div></div>
-</section>
-<section id="dealers"><div class="panel"><h2>Customer / Dealer List</h2><form><div><label>Add dealer / customer name</label><input id="dealerName" placeholder="Full name"></div></form><div class="actions"><button class="primary" onclick="addDealer()">Add Name</button></div><div id="dealerTable"></div></div></section>
-<section id="backup"><div class="panel"><h2>Backup & Data</h2><p>All records are saved on this device/browser. Export a backup regularly so your accounts are safe if the phone is changed or browser data is cleared.</p><div class="actions"><button class="primary" onclick="exportBackup()">Download Backup</button><button class="secondary" onclick="exportCSV()">Export Sales CSV</button><button class="secondary" onclick="document.getElementById('restoreFile').click()">Restore Backup</button><input type="file" id="restoreFile" accept=".json,application/json" hidden></div><p class="note">For use on another phone, download the backup file and restore it there.</p></div></section>
-<footer>Lal Ice Kashmore • Account records are stored locally on this device.</footer>
+<div><label data-i18n="date">Date</label><input type="date" id="saleDate" required></div>
+<div><label data-i18n="customer">Customer / Dealer name</label><input id="salePerson" list="dealerList" placeholder="Enter person or dealer" required><datalist id="dealerList"></datalist></div>
+<div><label data-i18n="iceType">Ice type</label><select id="saleType"><option>Ice Can</option><option>Ice Block</option></select></div>
+<div><label data-i18n="quantity">Quantity (cans / blocks)</label><input type="number" id="saleQty" min="0.01" step="0.01" required></div>
+<div><label data-i18n="rate">Rate per unit (Rs.)</label><input type="number" id="saleRate" min="0" step="0.01" required></div>
+<div><label data-i18n="receivedNow">Payment received now (Rs.)</label><input type="number" id="salePaid" min="0" step="0.01" value="0"></div>
+<div class="full"><label data-i18n="notes">Notes (optional)</label><input id="saleNote" placeholder="Vehicle, delivery details, etc."></div>
+</form><div class="actions"><button class="primary" onclick="addSale()" data-i18n="saveSale">Save Sale</button></div><p class="note" data-i18n="saleHint">Total = quantity × rate. Unpaid amount is added to customer balance.</p></div>
+<div class="panel" style="margin-top:12px"><h3 data-i18n="salesHistory">Sales History</h3><div class="filters"><input type="month" id="salesMonth"><input id="salesSearch" placeholder="Search customer / dealer"></div><div id="salesTable"></div></div></section>
+
+<section id="payments"><div class="panel"><h2 data-i18n="receivePayment">Receive Customer Payment</h2><form id="paymentForm">
+<div><label data-i18n="date">Date</label><input type="date" id="payDate" required></div><div><label data-i18n="customer">Customer / Dealer</label><input id="payPerson" list="dealerList" required placeholder="Customer name"></div>
+<div><label data-i18n="amountReceived">Amount received (Rs.)</label><input type="number" id="payAmount" min="0.01" step="0.01" required></div><div><label data-i18n="details">Details (optional)</label><input id="payNote" placeholder="Cash / bank / reference"></div>
+</form><div class="actions"><button class="primary" onclick="addPayment()" data-i18n="savePayment">Save Payment</button></div></div><div class="panel" style="margin-top:12px"><h3 data-i18n="paymentHistory">Payment History</h3><div id="paymentsTable"></div></div></section>
+
+<section id="bills"><div class="panel"><h2 data-i18n="electricityBill">Electricity Bill / Expense</h2><form>
+<div><label data-i18n="billDate">Bill date</label><input type="date" id="billDate" required></div><div><label data-i18n="month">Month</label><input type="month" id="billMonth" required></div>
+<div><label data-i18n="billAmount">Electricity bill amount (Rs.)</label><input type="number" id="billAmount" min="0" step="0.01" required></div><div><label data-i18n="billRef">Bill reference (optional)</label><input id="billRef" placeholder="Reference / meter number"></div>
+</form><div class="actions"><button class="primary" onclick="addBill()" data-i18n="saveBill">Save Bill</button></div></div><div class="panel" style="margin-top:12px"><h3 data-i18n="electricityBills">Electricity Bills</h3><div id="billsTable"></div></div></section>
+
+<section id="expenses"><div class="panel"><h2 data-i18n="addExpense">Add Factory Expense</h2><form id="expenseForm">
+<div><label data-i18n="date">Date</label><input type="date" id="expenseDate" required></div>
+<div><label data-i18n="expenseCategory">Expense category</label><select id="expenseCategory"><option value="Salary">Salary</option><option value="Repair">Repair / Maintenance</option><option value="Fuel">Fuel / Transport</option><option value="Packing">Packing material</option><option value="Food">Food / Tea</option><option value="Other">Other</option></select></div>
+<div><label data-i18n="amount">Amount (Rs.)</label><input type="number" id="expenseAmount" min="0.01" step="0.01" required></div>
+<div><label data-i18n="paymentMethod">Payment method</label><select id="expenseMethod"><option value="Cash">Cash</option><option value="Bank">Bank</option><option value="Other">Other</option></select></div>
+<div class="full"><label data-i18n="description">Description</label><input id="expenseNote" placeholder="Expense details" required></div>
+</form><div class="actions"><button class="primary" onclick="addExpense()" data-i18n="saveExpense">Save Expense</button></div></div>
+<div class="panel" style="margin-top:12px"><h3 data-i18n="expenseHistory">Expense History</h3><div class="filters"><input type="month" id="expenseMonth"></div><div id="expensesTable"></div></div></section>
+
+<section id="reports"><div class="panel"><h2 data-i18n="monthlyYearly">Monthly & Yearly Income Report</h2><div class="filters"><div><label data-i18n="selectMonth">Select month</label><input type="month" id="reportMonth"></div><div><label data-i18n="selectYear">Select year</label><select id="reportYear"></select></div></div><div id="reportContent"></div></div><div class="panel" style="margin-top:12px"><h3 data-i18n="customerBalances">Customer / Dealer Balances</h3><div id="balancesTable"></div></div></section>
+
+<section id="dealers"><div class="panel"><h2 data-i18n="dealerList">Customer / Dealer List</h2><form><div><label data-i18n="addDealer">Add dealer / customer name</label><input id="dealerName" placeholder="Full name"></div></form><div class="actions"><button class="primary" onclick="addDealer()" data-i18n="addName">Add Name</button></div><div id="dealerTable"></div></div></section>
+
+<section id="backup"><div class="panel"><h2 data-i18n="backupData">Backup & Data</h2><p data-i18n="backupInfo">Records are saved on this device/browser. Export backups regularly.</p><div class="actions"><button class="primary" onclick="exportBackup()" data-i18n="downloadBackup">Download Backup</button><button class="secondary" onclick="exportCSV()" data-i18n="exportCSV">Export Sales CSV</button><button class="secondary" onclick="$('restoreFile').click()" data-i18n="restoreBackup">Restore Backup</button><input type="file" id="restoreFile" accept=".json,application/json" hidden></div><p class="note" data-i18n="backupHint">To use another phone, download the backup file and restore it there.</p></div></section>
+<footer data-i18n="footer">Lal Ice Kashmore • Account records are stored locally on this device.</footer>
 </main>
 <script>
 const KEY='lalIceAccountsV1';
 let db=JSON.parse(localStorage.getItem(KEY)||'{"sales":[],"payments":[],"bills":[],"dealers":[]}');
+db.expenses=db.expenses||[];
 const $=id=>document.getElementById(id), today=new Date().toISOString().slice(0,10), month=today.slice(0,7);
+let lang=localStorage.getItem('lalIceLanguage')||'en';
+const T={
+en:{subtitle:'Ice Factory Sales & Monthly Accounts',dashboard:'Dashboard',sales:'New Sale',payments:'Payments',bills:'Electricity Bills',expenses:'Expenses',reports:'Reports',dealers:'Dealers',backup:'Backup',recentSales:'Recent Sales',recordSale:'Record Ice Sale',date:'Date',customer:'Customer / Dealer name',iceType:'Ice type',quantity:'Quantity (cans / blocks)',rate:'Rate per unit (Rs.)',receivedNow:'Payment received now (Rs.)',notes:'Notes (optional)',saveSale:'Save Sale',saleHint:'Total = quantity × rate. Unpaid amount is added to customer balance.',salesHistory:'Sales History',receivePayment:'Receive Customer Payment',amountReceived:'Amount received (Rs.)',details:'Details (optional)',savePayment:'Save Payment',paymentHistory:'Payment History',electricityBill:'Electricity Bill / Expense',billDate:'Bill date',month:'Month',billAmount:'Electricity bill amount (Rs.)',billRef:'Bill reference (optional)',saveBill:'Save Bill',electricityBills:'Electricity Bills',addExpense:'Add Factory Expense',expenseCategory:'Expense category',amount:'Amount (Rs.)',paymentMethod:'Payment method',description:'Description',saveExpense:'Save Expense',expenseHistory:'Expense History',monthlyYearly:'Monthly & Yearly Income Report',selectMonth:'Select month',selectYear:'Select year',customerBalances:'Customer / Dealer Balances',dealerList:'Customer / Dealer List',addDealer:'Add dealer / customer name',addName:'Add Name',backupData:'Backup & Data',backupInfo:'Records are saved on this device/browser. Export backups regularly.',downloadBackup:'Download Backup',exportCSV:'Export Sales CSV',restoreBackup:'Restore Backup',backupHint:'To use another phone, download the backup file and restore it there.',footer:'Lal Ice Kashmore • Account records are stored locally on this device.',salesTotal:'Sales total',received:'Payments received',unpaid:'Unpaid balance (all)',electricity:'Electricity bill',otherExpenses:'Other expenses',net:'Net after expenses',noRecords:'No records found.',delete:'Delete',remove:'Remove name',confirmDelete:'Delete this record?',confirmRestore:'Restore backup? This replaces records on this device.',restored:'Backup restored.',invalidBackup:'This backup file is not valid.',saved:'Saved successfully.',valid:'Please enter valid details.',tooMuch:'Payment cannot be greater than sale total.',customerName:'Customer / Dealer',type:'Type',qty:'Qty',total:'Total',paid:'Paid',due:'Due',amountCol:'Amount',method:'Method',category:'Category',reference:'Reference',salesOutstanding:'Sales outstanding',incomeAfter:'Received minus all expenses',search:'Search customer / dealer',personPlaceholder:'Enter person or dealer',cash:'Cash',bank:'Bank',other:'Other',salary:'Salary',repair:'Repair / Maintenance',fuel:'Fuel / Transport',packing:'Packing material',food:'Food / Tea'},
+ur:{subtitle:'برف فیکٹری کی فروخت اور ماہانہ حسابات',dashboard:'ڈیش بورڈ',sales:'نئی فروخت',payments:'ادائیگیاں',bills:'بجلی کے بل',expenses:'اخراجات',reports:'رپورٹس',dealers:'گاہک',backup:'بیک اپ',recentSales:'حالیہ فروخت',recordSale:'برف کی فروخت درج کریں',date:'تاریخ',customer:'گاہک / ڈیلر کا نام',iceType:'برف کی قسم',quantity:'تعداد (کین / بلاک)',rate:'فی یونٹ قیمت (روپے)',receivedNow:'ابھی وصول رقم (روپے)',notes:'نوٹس (اختیاری)',saveSale:'فروخت محفوظ کریں',saleHint:'کل رقم = تعداد × قیمت۔ بقایا رقم گاہک کے کھاتے میں شامل ہوگی۔',salesHistory:'فروخت کا ریکارڈ',receivePayment:'گاہک سے ادائیگی وصول کریں',amountReceived:'وصول شدہ رقم (روپے)',details:'تفصیل (اختیاری)',savePayment:'ادائیگی محفوظ کریں',paymentHistory:'ادائیگیوں کا ریکارڈ',electricityBill:'بجلی کا بل / خرچ',billDate:'بل کی تاریخ',month:'مہینہ',billAmount:'بجلی کے بل کی رقم (روپے)',billRef:'بل حوالہ (اختیاری)',saveBill:'بل محفوظ کریں',electricityBills:'بجلی کے بل',addExpense:'فیکٹری کا خرچ شامل کریں',expenseCategory:'خرچ کی قسم',amount:'رقم (روپے)',paymentMethod:'ادائیگی کا طریقہ',description:'تفصیل',saveExpense:'خرچ محفوظ کریں',expenseHistory:'اخراجات کا ریکارڈ',monthlyYearly:'ماہانہ اور سالانہ آمدنی رپورٹ',selectMonth:'مہینہ منتخب کریں',selectYear:'سال منتخب کریں',customerBalances:'گاہک / ڈیلر کے بقایا جات',dealerList:'گاہک / ڈیلر فہرست',addDealer:'گاہک / ڈیلر کا نام شامل کریں',addName:'نام شامل کریں',backupData:'بیک اپ اور ڈیٹا',backupInfo:'ریکارڈ اسی موبائل یا براؤزر میں محفوظ ہوتے ہیں۔ باقاعدگی سے بیک اپ بنائیں۔',downloadBackup:'بیک اپ ڈاؤن لوڈ کریں',exportCSV:'فروخت CSV ایکسپورٹ',restoreBackup:'بیک اپ بحال کریں',backupHint:'دوسرے موبائل پر استعمال کے لیے بیک اپ فائل وہاں بحال کریں۔',footer:'لال آئس کشمور • حسابات اسی ڈیوائس میں محفوظ ہیں۔',salesTotal:'کل فروخت',received:'وصول شدہ ادائیگیاں',unpaid:'کل بقایا رقم',electricity:'بجلی کا بل',otherExpenses:'دیگر اخراجات',net:'اخراجات کے بعد خالص رقم',noRecords:'کوئی ریکارڈ نہیں ملا۔',delete:'حذف کریں',remove:'نام ہٹائیں',confirmDelete:'کیا یہ ریکارڈ حذف کرنا ہے؟',confirmRestore:'بیک اپ بحال کرنے سے اس ڈیوائس کا موجودہ ریکارڈ تبدیل ہو جائے گا۔',restored:'بیک اپ بحال ہوگیا۔',invalidBackup:'یہ بیک اپ فائل درست نہیں ہے۔',saved:'کامیابی سے محفوظ ہوگیا۔',valid:'براہ کرم درست معلومات درج کریں۔',tooMuch:'وصول رقم فروخت کی کل رقم سے زیادہ نہیں ہوسکتی۔',customerName:'گاہک / ڈیلر',type:'قسم',qty:'تعداد',total:'کل رقم',paid:'وصول',due:'بقایا',amountCol:'رقم',method:'طریقہ',category:'قسم',reference:'حوالہ',salesOutstanding:'فروخت کا بقایا',incomeAfter:'تمام اخراجات کے بعد وصولی',search:'گاہک / ڈیلر تلاش کریں',personPlaceholder:'گاہک یا ڈیلر کا نام',cash:'نقد',bank:'بینک',other:'دیگر',salary:'تنخواہ',repair:'مرمت / دیکھ بھال',fuel:'ایندھن / ٹرانسپورٹ',packing:'پیکنگ کا سامان',food:'کھانا / چائے'}
+};
+function tr(k){return T[lang][k]||T.en[k]||k}
+function toggleLanguage(){lang=lang==='en'?'ur':'en';localStorage.setItem('lalIceLanguage',lang);applyLanguage();render()}
+function applyLanguage(){
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='ur'?'rtl':'ltr';
+ $('langBtn').textContent=lang==='en'?'اردو':'English';
+ document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=tr(el.dataset.i18n));
+ $('salesSearch').placeholder=tr('search');$('salePerson').placeholder=tr('personPlaceholder');
+}
 function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
 function money(n){return 'Rs. '+Number(n||0).toLocaleString('en-PK',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function sum(a,fn){return a.reduce((t,x)=>t+fn(x),0)}
 function balance(name){let sold=sum(db.sales.filter(x=>x.person.toLowerCase()===name.toLowerCase()),x=>x.total);let paid=sum(db.sales.filter(x=>x.person.toLowerCase()===name.toLowerCase()),x=>x.paid)+sum(db.payments.filter(x=>x.person.toLowerCase()===name.toLowerCase()),x=>x.amount);return sold-paid}
 function allNames(){return [...new Set([...db.dealers,...db.sales.map(x=>x.person),...db.payments.map(x=>x.person)])].sort()}
-function table(headers,rows){if(!rows.length)return '<div class="empty">No records found.</div>';return '<div class="tablewrap"><table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>'}
+function table(headers,rows){if(!rows.length)return '<div class="empty">'+tr('noRecords')+'</div>';return '<div class="tablewrap"><table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>'}
 function row(cells){return '<tr>'+cells.map(x=>'<td>'+x+'</td>').join('')+'</tr>'}
-function del(kind,id){if(confirm('Delete this record?')){db[kind]=db[kind].filter(x=>x.id!==id);save()}}
+function del(kind,id){if(confirm(tr('confirmDelete'))){db[kind]=db[kind].filter(x=>x.id!==id);save()}}
 function updateLists(){$('dealerList').innerHTML=allNames().map(n=>'<option value="'+esc(n)+'">').join('')}
 function render(){
- updateLists();let m=$('dashMonth').value||month;let ms=db.sales.filter(x=>x.date.startsWith(m)), mp=db.payments.filter(x=>x.date.startsWith(m)), mb=db.bills.filter(x=>x.month===m);
- let sales=sum(ms,x=>x.total), received=sum(ms,x=>x.paid)+sum(mp,x=>x.amount), bills=sum(mb,x=>x.amount), due=sum(allNames(),n=>balance(n));
- $('metrics').innerHTML=[['Sales total',money(sales)],['Payments received',money(received)],['Unpaid balance (all)',money(due)],['Electricity bill',money(bills)],['Income after electricity',money(received-bills)]].map(a=>'<div class="card metric"><small>'+a[0]+'</small><strong>'+a[1]+'</strong></div>').join('');
- $('recentSales').innerHTML=table(['Date','Customer / Dealer','Type','Qty','Total','Balance'],db.sales.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6).map(x=>row([x.date,esc(x.person),x.type,x.qty,money(x.total),money(x.total-x.paid)])));
- let sm=$('salesMonth').value, search=($('salesSearch').value||'').toLowerCase();let salesRows=db.sales.filter(x=>(!sm||x.date.startsWith(sm))&&x.person.toLowerCase().includes(search)).slice().reverse().map(x=>row([x.date,esc(x.person),x.type,x.qty,money(x.rate),money(x.total),money(x.paid),money(x.total-x.paid),'<button class="smallbtn" onclick="del(\'sales\',\''+x.id+'\')">Delete</button>']));
- $('salesTable').innerHTML=table(['Date','Dealer','Type','Qty','Rate','Total','Paid','Due',''],salesRows);
- $('paymentsTable').innerHTML=table(['Date','Dealer','Amount','Details',''],db.payments.slice().reverse().map(x=>row([x.date,esc(x.person),money(x.amount),esc(x.note),'<button class="smallbtn" onclick="del(\'payments\',\''+x.id+'\')">Delete</button>'])));
- $('billsTable').innerHTML=table(['Month','Bill date','Amount','Reference',''],db.bills.slice().reverse().map(x=>row([x.month,x.date,money(x.amount),esc(x.ref),'<button class="smallbtn" onclick="del(\'bills\',\''+x.id+'\')">Delete</button>'])));
- $('dealerTable').innerHTML=table(['Customer / Dealer','Current balance',''],allNames().map(n=>row([esc(n),'<b class="'+(balance(n)>0?'negative':'positive')+'">'+money(balance(n))+'</b>','<button class="smallbtn" onclick="delDealer(\''+esc(n).replace(/'/g,"&#39;")+'\')">Remove name</button>'])));
+ updateLists();let m=$('dashMonth').value||month,ms=db.sales.filter(x=>x.date.startsWith(m)),mp=db.payments.filter(x=>x.date.startsWith(m)),mb=db.bills.filter(x=>x.month===m),me=db.expenses.filter(x=>x.date.startsWith(m));
+ let sales=sum(ms,x=>x.total),received=sum(ms,x=>x.paid)+sum(mp,x=>x.amount),bills=sum(mb,x=>x.amount),expenses=sum(me,x=>x.amount),due=sum(allNames(),n=>balance(n));
+ $('metrics').innerHTML=[[tr('salesTotal'),money(sales)],[tr('received'),money(received)],[tr('unpaid'),money(due)],[tr('electricity'),money(bills)],[tr('otherExpenses'),money(expenses)],[tr('net'),money(received-bills-expenses)]].map(a=>'<div class="card metric"><small>'+a[0]+'</small><strong>'+a[1]+'</strong></div>').join('');
+ $('recentSales').innerHTML=table([tr('date'),tr('customerName'),tr('type'),tr('qty'),tr('total'),tr('due')],db.sales.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6).map(x=>row([x.date,esc(x.person),esc(x.type),x.qty,money(x.total),money(x.total-x.paid)])));
+ let sm=$('salesMonth').value,search=($('salesSearch').value||'').toLowerCase();
+ $('salesTable').innerHTML=table([tr('date'),tr('customerName'),tr('type'),tr('qty'),tr('rate'),tr('total'),tr('paid'),tr('due'),''],db.sales.filter(x=>(!sm||x.date.startsWith(sm))&&x.person.toLowerCase().includes(search)).slice().reverse().map(x=>row([x.date,esc(x.person),esc(x.type),x.qty,money(x.rate),money(x.total),money(x.paid),money(x.total-x.paid),'<button class="smallbtn" onclick="del(\\'sales\\',\\''+x.id+'\\')">'+tr('delete')+'</button>'])));
+ $('paymentsTable').innerHTML=table([tr('date'),tr('customerName'),tr('amountCol'),tr('details'),''],db.payments.slice().reverse().map(x=>row([x.date,esc(x.person),money(x.amount),esc(x.note),'<button class="smallbtn" onclick="del(\\'payments\\',\\''+x.id+'\\')">'+tr('delete')+'</button>'])));
+ $('billsTable').innerHTML=table([tr('month'),tr('billDate'),tr('amountCol'),tr('reference'),''],db.bills.slice().reverse().map(x=>row([x.month,x.date,money(x.amount),esc(x.ref),'<button class="smallbtn" onclick="del(\\'bills\\',\\''+x.id+'\\')">'+tr('delete')+'</button>'])));
+ let em=$('expenseMonth').value;
+ $('expensesTable').innerHTML=table([tr('date'),tr('category'),tr('amountCol'),tr('method'),tr('description'),''],db.expenses.filter(x=>!em||x.date.startsWith(em)).slice().reverse().map(x=>row([x.date,esc(tr(x.category.toLowerCase())||x.category),money(x.amount),esc(tr(x.method.toLowerCase())||x.method),esc(x.note),'<button class="smallbtn" onclick="del(\\'expenses\\',\\''+x.id+'\\')">'+tr('delete')+'</button>'])));
+ $('dealerTable').innerHTML=table([tr('customerName'),tr('due'),''],allNames().map(n=>row([esc(n),'<b>'+money(balance(n))+'</b>','<button class="smallbtn" onclick="delDealer('+JSON.stringify(n)+')">'+tr('remove')+'</button>'])));
  report();
 }
-function addSale(){let person=$('salePerson').value.trim(),qty=+$('saleQty').value,rate=+$('saleRate').value,paid=+$('salePaid').value||0;if(!person||!qty||rate<0||paid<0){alert('Please enter valid sale details.');return}let total=qty*rate;if(paid>total){alert('Payment cannot be greater than sale total.');return}db.sales.push({id:crypto.randomUUID(),date:$('saleDate').value,person,type:$('saleType').value,qty,rate,total,paid,note:$('saleNote').value});$('saleForm').reset();$('saleDate').value=today;$('salePaid').value=0;save();alert('Sale saved.')}
-function addPayment(){let person=$('payPerson').value.trim(),amount=+$('payAmount').value;if(!person||!amount||amount<=0){alert('Enter customer and valid amount.');return}db.payments.push({id:crypto.randomUUID(),date:$('payDate').value,person,amount,note:$('payNote').value});$('paymentForm').reset();$('payDate').value=today;save();alert('Payment saved.')}
-function addBill(){let amount=+$('billAmount').value;if(!$('billMonth').value||amount<0||$('billAmount').value===''){alert('Enter month and bill amount.');return}db.bills.push({id:crypto.randomUUID(),date:$('billDate').value,month:$('billMonth').value,amount,ref:$('billRef').value});$('billAmount').value='';$('billRef').value='';save();alert('Electricity bill saved.')}
+function addSale(){let person=$('salePerson').value.trim(),qty=+$('saleQty').value,rate=+$('saleRate').value,paid=+$('salePaid').value||0;if(!person||!qty||rate<0||paid<0){alert(tr('valid'));return}let total=qty*rate;if(paid>total){alert(tr('tooMuch'));return}db.sales.push({id:crypto.randomUUID(),date:$('saleDate').value,person,type:$('saleType').value,qty,rate,total,paid,note:$('saleNote').value});$('saleForm').reset();$('saleDate').value=today;$('salePaid').value=0;save();alert(tr('saved'))}
+function addPayment(){let person=$('payPerson').value.trim(),amount=+$('payAmount').value;if(!person||!amount||amount<=0){alert(tr('valid'));return}db.payments.push({id:crypto.randomUUID(),date:$('payDate').value,person,amount,note:$('payNote').value});$('paymentForm').reset();$('payDate').value=today;save();alert(tr('saved'))}
+function addBill(){let amount=+$('billAmount').value;if(!$('billMonth').value||amount<0||$('billAmount').value===''){alert(tr('valid'));return}db.bills.push({id:crypto.randomUUID(),date:$('billDate').value,month:$('billMonth').value,amount,ref:$('billRef').value});$('billAmount').value='';$('billRef').value='';save();alert(tr('saved'))}
+function addExpense(){let date=$('expenseDate').value,amount=+$('expenseAmount').value,note=$('expenseNote').value.trim();if(!date||!amount||amount<=0||!note){alert(tr('valid'));return}db.expenses.push({id:crypto.randomUUID(),date,category:$('expenseCategory').value,amount,method:$('expenseMethod').value,note});$('expenseForm').reset();$('expenseDate').value=today;save();alert(tr('saved'))}
 function addDealer(){let n=$('dealerName').value.trim();if(n&&!allNames().some(x=>x.toLowerCase()===n.toLowerCase()))db.dealers.push(n);$('dealerName').value='';save()}
-function delDealer(n){if(confirm('Remove this name from the saved list? Sales and payment records will remain.')){db.dealers=db.dealers.filter(x=>x!==n);save()}}
-function report(){let m=$('reportMonth').value||month,y=$('reportYear').value||String(new Date().getFullYear());let s=db.sales.filter(x=>x.date.startsWith(m)),p=db.payments.filter(x=>x.date.startsWith(m)),b=db.bills.filter(x=>x.month===m);let ys=db.sales.filter(x=>x.date.startsWith(y)),yp=db.payments.filter(x=>x.date.startsWith(y)),yb=db.bills.filter(x=>x.month.startsWith(y));let box=(title,ss,pp,bb)=>{let st=sum(ss,x=>x.total),col=sum(ss,x=>x.paid)+sum(pp,x=>x.amount),bill=sum(bb,x=>x.amount);return '<h3>'+title+'</h3><div class="grid">'+[['Sales',money(st)],['Payments received',money(col)],['Electricity bills',money(bill)],['Received minus electricity',money(col-bill)],['Sales outstanding',money(st-sum(ss,x=>x.paid))]].map(a=>'<div class="card metric"><small>'+a[0]+'</small><strong>'+a[1]+'</strong></div>').join('')+'</div>'};$('reportContent').innerHTML=box('Selected month: '+m,s,p,b)+box('Selected year: '+y,ys,yp,yb);$('balancesTable').innerHTML=table(['Customer / Dealer','Outstanding balance'],allNames().map(n=>row([esc(n),money(balance(n))])))}
-function exportBackup(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});download(blob,'lal-ice-kashmore-backup.json')}
-function exportCSV(){let lines=[['Date','Customer','Ice type','Quantity','Rate','Total','Paid at sale','Due','Notes'],...db.sales.map(x=>[x.date,x.person,x.type,x.qty,x.rate,x.total,x.paid,x.total-x.paid,x.note||''])];let csv=lines.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');download(new Blob([csv],{type:'text/csv'}),'lal-ice-sales.csv')}
-function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
-$('restoreFile').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.sales)||!Array.isArray(d.payments)||!Array.isArray(d.bills))throw 0;if(confirm('Restore backup? This replaces the records currently on this device.')){db={sales:d.sales,payments:d.payments,bills:d.bills,dealers:d.dealers||[]};save();alert('Backup restored.')}}catch(err){alert('This backup file is not valid.')}};r.readAsText(f)});
+function delDealer(n){if(confirm(tr('confirmDelete'))){db.dealers=db.dealers.filter(x=>x!==n);save()}}
+function report(){
+ let m=$('reportMonth').value||month,y=$('reportYear').value||String(new Date().getFullYear());
+ let box=(title,ss,pp,bb,ee)=>{let st=sum(ss,x=>x.total),col=sum(ss,x=>x.paid)+sum(pp,x=>x.amount),bill=sum(bb,x=>x.amount),ex=sum(ee,x=>x.amount);return '<h3>'+title+'</h3><div class="grid">'+[[tr('salesTotal'),money(st)],[tr('received'),money(col)],[tr('electricity'),money(bill)],[tr('otherExpenses'),money(ex)],[tr('incomeAfter'),money(col-bill-ex)],[tr('salesOutstanding'),money(st-sum(ss,x=>x.paid))]].map(a=>'<div class="card metric"><small>'+a[0]+'</small><strong>'+a[1]+'</strong></div>').join('')+'</div>'};
+ $('reportContent').innerHTML=box('Selected month: '+m,db.sales.filter(x=>x.date.startsWith(m)),db.payments.filter(x=>x.date.startsWith(m)),db.bills.filter(x=>x.month===m),db.expenses.filter(x=>x.date.startsWith(m)))+box('Selected year: '+y,db.sales.filter(x=>x.date.startsWith(y)),db.payments.filter(x=>x.date.startsWith(y)),db.bills.filter(x=>x.month.startsWith(y)),db.expenses.filter(x=>x.date.startsWith(y)));
+ $('balancesTable').innerHTML=table([tr('customerName'),tr('due')],allNames().map(n=>row([esc(n),money(balance(n))])));
+}
+function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function exportBackup(){download(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),'lal-ice-kashmore-backup.json')}
+function exportCSV(){let lines=[['Date','Customer','Ice type','Quantity','Rate','Total','Paid','Due','Notes'],...db.sales.map(x=>[x.date,x.person,x.type,x.qty,x.rate,x.total,x.paid,x.total-x.paid,x.note||''])];let csv=lines.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');download(new Blob([csv],{type:'text/csv'}),'lal-ice-sales.csv')}
+$('restoreFile').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.sales)||!Array.isArray(d.payments)||!Array.isArray(d.bills))throw 0;if(confirm(tr('confirmRestore'))){db={sales:d.sales,payments:d.payments,bills:d.bills,dealers:d.dealers||[],expenses:d.expenses||[]};save();alert(tr('restored'))}}catch(err){alert(tr('invalidBackup'))}};r.readAsText(f);e.target.value=''});
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('section').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active');render()}));
-['dashMonth','salesMonth','salesSearch','reportMonth','reportYear'].forEach(id=>$(id).addEventListener('input',render));
-['saleDate','payDate','billDate'].forEach(id=>$(id).value=today);$('billMonth').value=month;$('dashMonth').value=month;$('salesMonth').value=month;$('reportMonth').value=month;
+['dashMonth','salesMonth','salesSearch','expenseMonth','reportMonth','reportYear'].forEach(id=>$(id).addEventListener('input',render));
+['saleDate','payDate','billDate','expenseDate'].forEach(id=>$(id).value=today);
+$('billMonth').value=month;$('dashMonth').value=month;$('salesMonth').value=month;$('expenseMonth').value=month;$('reportMonth').value=month;
 let yr=new Date().getFullYear();$('reportYear').innerHTML=Array.from({length:8},(_,i)=>'<option>'+(yr-i)+'</option>').join('');
-render();
-</script><script>if ("serviceWorker" in navigator && location.protocol === "https:") { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(err => console.log(err))); }</script>
+applyLanguage();render();
+</script>
+<script>if("serviceWorker"in navigator&&location.protocol==="https:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.log(err)))}</script>
 </body></html>
