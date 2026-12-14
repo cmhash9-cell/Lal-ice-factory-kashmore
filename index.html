@@ -155,7 +155,6 @@ if (!roleSnap.exists || !['admin','viewer'].includes(roleData.role)) {
    await auth.signOut();
    return;
 }
-  
   currentRole=roleSnap.data().role;applyRoleUI();firstCloudSnapshot=true;
   if(unsubscribeCloud){unsubscribeCloud();unsubscribeCloud=null}
   unsubscribeCloud=cloudDoc.onSnapshot(async snap=>{
