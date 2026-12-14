@@ -33,9 +33,24 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 [dir=rtl] body{text-align:right}[dir=rtl] th,[dir=rtl] td{text-align:right}[dir=rtl] nav{direction:rtl}
 [dir=rtl] input,[dir=rtl] select{text-align:right}
 @media(max-width:500px){header h1{font-size:19px}main{padding:10px}.card,.panel{padding:12px}}
+
+.login-gate{position:fixed;inset:0;z-index:9999;background:#f2f7f6;display:flex;align-items:center;justify-content:center;padding:18px}
+.login-card{width:min(100%,390px);background:white;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 30px #123b3a18}
+.login-card h2{margin-top:0;color:var(--dark)}.login-card input{margin-bottom:12px}
+.login-card .primary{width:100%;margin-top:6px}.login-error{color:var(--red);font-size:13px;min-height:18px}
+.signout{background:#e7f1ef;color:var(--dark);border:0;border-radius:9px;padding:10px 12px;font-weight:700}
+body.viewer .write-panel,body.viewer #dealers form,body.viewer #dealers .actions,body.viewer #backup .actions button:nth-of-type(3),body.viewer .smallbtn{display:none!important}
 </style></head>
 <body>
-<header><div class="headrow"><div><h1>🧊 Lal Ice Kashmore</h1><p data-i18n="subtitle">Ice Factory Sales & Monthly Accounts</p></div><button id="langBtn" onclick="toggleLanguage()">اردو</button></div></header>
+<div id="loginGate" class="login-gate">
+  <div class="login-card">
+    <h2>🧊 Lal Ice Kashmore</h2><p>Sign in to your accounts</p>
+    <label for="loginEmail">Email</label><input id="loginEmail" type="email" autocomplete="username" placeholder="Email address">
+    <label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password">
+    <button class="primary" id="loginBtn" onclick="loginUser()">Sign in</button><p id="loginError" class="login-error"></p>
+  </div>
+</div>
+<header><div class="headrow"><div><h1>🧊 Lal Ice Kashmore</h1><p data-i18n="subtitle">Ice Factory Sales & Monthly Accounts</p></div><div style="display:flex;gap:8px;align-items:center"><button id="langBtn" onclick="toggleLanguage()">اردو</button><button id="logoutBtn" class="signout" style="display:none" onclick="logoutUser()">Sign out</button></div></div></header>
 <main>
 <nav id="tabs">
 <button class="active" data-tab="dashboard" data-i18n="dashboard">Dashboard</button>
@@ -50,7 +65,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 
 <section id="dashboard" class="active"><div class="filters"><input type="month" id="dashMonth" aria-label="Dashboard month"></div><div class="grid" id="metrics"></div><div class="panel"><h3 data-i18n="recentSales">Recent Sales</h3><div id="recentSales"></div></div></section>
 
-<section id="sales"><div class="panel"><h2 data-i18n="recordSale">Record Ice Sale</h2>
+<section id="sales"><div class="panel write-panel"><h2 data-i18n="recordSale">Record Ice Sale</h2>
 <form id="saleForm">
 <div><label data-i18n="date">Date</label><input type="date" id="saleDate" required></div>
 <div><label data-i18n="customer">Customer / Dealer name</label><input id="salePerson" list="dealerList" placeholder="Enter person or dealer" required><datalist id="dealerList"></datalist></div>
@@ -62,17 +77,17 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 </form><div class="actions"><button class="primary" onclick="addSale()" data-i18n="saveSale">Save Sale</button></div><p class="note" data-i18n="saleHint">Total = quantity × rate. Unpaid amount is added to customer balance.</p></div>
 <div class="panel" style="margin-top:12px"><h3 data-i18n="salesHistory">Sales History</h3><div class="filters"><input type="month" id="salesMonth"><input id="salesSearch" placeholder="Search customer / dealer"></div><div id="salesTable"></div></div></section>
 
-<section id="payments"><div class="panel"><h2 data-i18n="receivePayment">Receive Customer Payment</h2><form id="paymentForm">
+<section id="payments"><div class="panel write-panel"><h2 data-i18n="receivePayment">Receive Customer Payment</h2><form id="paymentForm">
 <div><label data-i18n="date">Date</label><input type="date" id="payDate" required></div><div><label data-i18n="customer">Customer / Dealer</label><input id="payPerson" list="dealerList" required placeholder="Customer name"></div>
 <div><label data-i18n="amountReceived">Amount received (Rs.)</label><input type="number" id="payAmount" min="0.01" step="0.01" required></div><div><label data-i18n="details">Details (optional)</label><input id="payNote" placeholder="Cash / bank / reference"></div>
 </form><div class="actions"><button class="primary" onclick="addPayment()" data-i18n="savePayment">Save Payment</button></div></div><div class="panel" style="margin-top:12px"><h3 data-i18n="paymentHistory">Payment History</h3><div id="paymentsTable"></div></div></section>
 
-<section id="bills"><div class="panel"><h2 data-i18n="electricityBill">Electricity Bill / Expense</h2><form>
+<section id="bills"><div class="panel write-panel"><h2 data-i18n="electricityBill">Electricity Bill / Expense</h2><form>
 <div><label data-i18n="billDate">Bill date</label><input type="date" id="billDate" required></div><div><label data-i18n="month">Month</label><input type="month" id="billMonth" required></div>
 <div><label data-i18n="billAmount">Electricity bill amount (Rs.)</label><input type="number" id="billAmount" min="0" step="0.01" required></div><div><label data-i18n="billRef">Bill reference (optional)</label><input id="billRef" placeholder="Reference / meter number"></div>
 </form><div class="actions"><button class="primary" onclick="addBill()" data-i18n="saveBill">Save Bill</button></div></div><div class="panel" style="margin-top:12px"><h3 data-i18n="electricityBills">Electricity Bills</h3><div id="billsTable"></div></div></section>
 
-<section id="expenses"><div class="panel"><h2 data-i18n="addExpense">Add Factory Expense</h2><form id="expenseForm">
+<section id="expenses"><div class="panel write-panel"><h2 data-i18n="addExpense">Add Factory Expense</h2><form id="expenseForm">
 <div><label data-i18n="date">Date</label><input type="date" id="expenseDate" required></div>
 <div><label data-i18n="expenseCategory">Expense category</label><select id="expenseCategory"><option value="Salary">Salary</option><option value="Repair">Repair / Maintenance</option><option value="Fuel">Fuel / Transport</option><option value="Packing">Packing material</option><option value="Food">Food / Tea</option><option value="Other">Other</option></select></div>
 <div><label data-i18n="amount">Amount (Rs.)</label><input type="number" id="expenseAmount" min="0.01" step="0.01" required></div>
@@ -88,15 +103,81 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <section id="backup"><div class="panel"><h2 data-i18n="backupData">Backup & Data</h2><p data-i18n="backupInfo">Records are saved on this device/browser. Export backups regularly.</p><div class="actions"><button class="primary" onclick="exportBackup()" data-i18n="downloadBackup">Download Backup</button><button class="secondary" onclick="exportCSV()" data-i18n="exportCSV">Export Sales CSV</button><button class="secondary" onclick="$('restoreFile').click()" data-i18n="restoreBackup">Restore Backup</button><input type="file" id="restoreFile" accept=".json,application/json" hidden></div><p class="note" data-i18n="backupHint">To use another phone, download the backup file and restore it there.</p></div></section>
 <footer data-i18n="footer">Lal Ice Kashmore • Account records are stored locally on this device.</footer>
 </main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 const KEY='lalIceAccountsV1';
 let db=JSON.parse(localStorage.getItem(KEY)||'{"sales":[],"payments":[],"bills":[],"dealers":[]}');
+
 db.expenses=db.expenses||[];
+db.bills=db.bills||[];
+const firebaseConfig = {
+  apiKey: "AIzaSyAF1axgGMb0yiconm38tS1jZQdjCFdEobQ",
+  authDomain: "lal-ice-kashmore.firebaseapp.com",
+  projectId: "lal-ice-kashmore",
+  storageBucket: "lal-ice-kashmore.firebasestorage.app",
+  messagingSenderId: "73670219072",
+  appId: "1:73670219072:web:ad3fdbd67762fe889b16a5",
+  measurementId: "G-C42P3EE82K"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const cloudDoc = firebase.firestore().collection('businessData').doc('main');
+let currentRole = null, cloudReady = false, firstCloudSnapshot = true, applyingCloud = false, unsubscribeCloud = null;
+const suppliedBackup = {
+  sales: [{id:"fab59910-5e1e-47ae-ba43-14b713a03d17",date:"2026-12-11",person:"Mukesh",type:"Ice Can",qty:2,rate:700,total:1400,paid:200,note:""}],
+  payments: [], bills: [], dealers: ["Mirani","Mukesh"],
+  expenses: [{id:"e4d3d298-ed95-444d-b162-9131273a1ba3",date:"2026-12-11",category:"Salary",amount:5000,method:"Cash",note:"Work"}]
+};
+function hasRecords(d){return ['sales','payments','bills','expenses','dealers'].some(k=>Array.isArray(d[k])&&d[k].length>0)}
+function cleanData(d){return {sales:Array.isArray(d.sales)?d.sales:[],payments:Array.isArray(d.payments)?d.payments:[],bills:Array.isArray(d.bills)?d.bills:[],dealers:Array.isArray(d.dealers)?d.dealers:[],expenses:Array.isArray(d.expenses)?d.expenses:[]}}
+function setLoginError(m){$('loginError').textContent=m||''}
+async function loginUser(){
+ const email=$('loginEmail').value.trim(),password=$('loginPassword').value;
+ if(!email||!password){setLoginError('Enter your email and password.');return}
+ $('loginBtn').disabled=true;setLoginError('');
+ try{await auth.signInWithEmailAndPassword(email,password)}catch(e){setLoginError(e.message||'Sign-in failed.')}
+ finally{$('loginBtn').disabled=false}
+}
+async function logoutUser(){cloudReady=false;currentRole=null;if(unsubscribeCloud){unsubscribeCloud();unsubscribeCloud=null}await auth.signOut()}
+function applyRoleUI(){document.body.classList.toggle('viewer',currentRole==='viewer')}
+function showLogin(){document.body.classList.remove('viewer');$('loginGate').style.display='flex';$('logoutBtn').style.display='none'}
+auth.onAuthStateChanged(async user=>{
+ cloudReady=false;
+ if(!user){currentRole=null;showLogin();return}
+ try{
+  const roleSnap=await firebase.firestore().collection('users').doc(user.uid).get();
+  if(!roleSnap.exists||!['admin','viewer'].includes(roleSnap.data().role)){
+   await auth.signOut();setLoginError('This account has no valid Admin or Viewer role.');return
+  }
+  currentRole=roleSnap.data().role;applyRoleUI();firstCloudSnapshot=true;
+  if(unsubscribeCloud){unsubscribeCloud();unsubscribeCloud=null}
+  unsubscribeCloud=cloudDoc.onSnapshot(async snap=>{
+   if(!snap.exists){if(currentRole==='admin')await cloudDoc.set(cleanData(db));return}
+   const remote=cleanData(snap.data());
+   if(firstCloudSnapshot){
+    firstCloudSnapshot=false;
+    if(currentRole==='admin'&&!hasRecords(remote)){
+     if(hasRecords(db)){
+      if(confirm('Cloud records are empty. Upload records currently saved on this phone? Choose Cancel to import the backup supplied earlier.')){
+       await cloudDoc.set(cleanData(db));cloudReady=true;$('loginGate').style.display='none';$('logoutBtn').style.display='inline-block';return
+      }
+     }
+     db=cleanData(suppliedBackup);localStorage.setItem(KEY,JSON.stringify(db));
+     await cloudDoc.set(db);render();cloudReady=true;$('loginGate').style.display='none';$('logoutBtn').style.display='inline-block';return
+    }
+   }
+   applyingCloud=true;db=remote;localStorage.setItem(KEY,JSON.stringify(db));render();applyingCloud=false;cloudReady=true;$('loginGate').style.display='none';$('logoutBtn').style.display='inline-block';
+  },err=>{applyingCloud=false;alert('Cloud sync error: '+err.message)});
+ }catch(e){setLoginError('Unable to verify account role: '+e.message);await auth.signOut()}
+});
 const $=id=>document.getElementById(id), today=new Date().toISOString().slice(0,10), month=today.slice(0,7);
 let lang=localStorage.getItem('lalIceLanguage')||'en';
 const T={
-en:{subtitle:'Ice Factory Sales & Monthly Accounts',dashboard:'Dashboard',sales:'New Sale',payments:'Payments',bills:'Electricity Bills',expenses:'Expenses',reports:'Reports',dealers:'Dealers',backup:'Backup',recentSales:'Recent Sales',recordSale:'Record Ice Sale',date:'Date',customer:'Customer / Dealer name',iceType:'Ice type',quantity:'Quantity (cans / blocks)',rate:'Rate per unit (Rs.)',receivedNow:'Payment received now (Rs.)',notes:'Notes (optional)',saveSale:'Save Sale',saleHint:'Total = quantity × rate. Unpaid amount is added to customer balance.',salesHistory:'Sales History',receivePayment:'Receive Customer Payment',amountReceived:'Amount received (Rs.)',details:'Details (optional)',savePayment:'Save Payment',paymentHistory:'Payment History',electricityBill:'Electricity Bill / Expense',billDate:'Bill date',month:'Month',billAmount:'Electricity bill amount (Rs.)',billRef:'Bill reference (optional)',saveBill:'Save Bill',electricityBills:'Electricity Bills',addExpense:'Add Factory Expense',expenseCategory:'Expense category',amount:'Amount (Rs.)',paymentMethod:'Payment method',description:'Description',saveExpense:'Save Expense',expenseHistory:'Expense History',monthlyYearly:'Monthly & Yearly Income Report',selectMonth:'Select month',selectYear:'Select year',customerBalances:'Customer / Dealer Balances',dealerList:'Customer / Dealer List',addDealer:'Add dealer / customer name',addName:'Add Name',backupData:'Backup & Data',backupInfo:'Records are saved on this device/browser. Export backups regularly.',downloadBackup:'Download Backup',exportCSV:'Export Sales CSV',restoreBackup:'Restore Backup',backupHint:'To use another phone, download the backup file and restore it there.',footer:'Lal Ice Kashmore • Account records are stored locally on this device.',salesTotal:'Sales total',received:'Payments received',unpaid:'Unpaid balance (all)',electricity:'Electricity bill',otherExpenses:'Other expenses',net:'Net after expenses',noRecords:'No records found.',delete:'Delete',remove:'Remove name',confirmDelete:'Delete this record?',confirmRestore:'Restore backup? This replaces records on this device.',restored:'Backup restored.',invalidBackup:'This backup file is not valid.',saved:'Saved successfully.',valid:'Please enter valid details.',tooMuch:'Payment cannot be greater than sale total.',customerName:'Customer / Dealer',type:'Type',qty:'Qty',total:'Total',paid:'Paid',due:'Due',amountCol:'Amount',method:'Method',category:'Category',reference:'Reference',salesOutstanding:'Sales outstanding',incomeAfter:'Received minus all expenses',search:'Search customer / dealer',personPlaceholder:'Enter person or dealer',cash:'Cash',bank:'Bank',other:'Other',salary:'Salary',repair:'Repair / Maintenance',fuel:'Fuel / Transport',packing:'Packing material',food:'Food / Tea'},
-ur:{subtitle:'برف فیکٹری کی فروخت اور ماہانہ حسابات',dashboard:'ڈیش بورڈ',sales:'نئی فروخت',payments:'ادائیگیاں',bills:'بجلی کے بل',expenses:'اخراجات',reports:'رپورٹس',dealers:'گاہک',backup:'بیک اپ',recentSales:'حالیہ فروخت',recordSale:'برف کی فروخت درج کریں',date:'تاریخ',customer:'گاہک / ڈیلر کا نام',iceType:'برف کی قسم',quantity:'تعداد (کین / بلاک)',rate:'فی یونٹ قیمت (روپے)',receivedNow:'ابھی وصول رقم (روپے)',notes:'نوٹس (اختیاری)',saveSale:'فروخت محفوظ کریں',saleHint:'کل رقم = تعداد × قیمت۔ بقایا رقم گاہک کے کھاتے میں شامل ہوگی۔',salesHistory:'فروخت کا ریکارڈ',receivePayment:'گاہک سے ادائیگی وصول کریں',amountReceived:'وصول شدہ رقم (روپے)',details:'تفصیل (اختیاری)',savePayment:'ادائیگی محفوظ کریں',paymentHistory:'ادائیگیوں کا ریکارڈ',electricityBill:'بجلی کا بل / خرچ',billDate:'بل کی تاریخ',month:'مہینہ',billAmount:'بجلی کے بل کی رقم (روپے)',billRef:'بل حوالہ (اختیاری)',saveBill:'بل محفوظ کریں',electricityBills:'بجلی کے بل',addExpense:'فیکٹری کا خرچ شامل کریں',expenseCategory:'خرچ کی قسم',amount:'رقم (روپے)',paymentMethod:'ادائیگی کا طریقہ',description:'تفصیل',saveExpense:'خرچ محفوظ کریں',expenseHistory:'اخراجات کا ریکارڈ',monthlyYearly:'ماہانہ اور سالانہ آمدنی رپورٹ',selectMonth:'مہینہ منتخب کریں',selectYear:'سال منتخب کریں',customerBalances:'گاہک / ڈیلر کے بقایا جات',dealerList:'گاہک / ڈیلر فہرست',addDealer:'گاہک / ڈیلر کا نام شامل کریں',addName:'نام شامل کریں',backupData:'بیک اپ اور ڈیٹا',backupInfo:'ریکارڈ اسی موبائل یا براؤزر میں محفوظ ہوتے ہیں۔ باقاعدگی سے بیک اپ بنائیں۔',downloadBackup:'بیک اپ ڈاؤن لوڈ کریں',exportCSV:'فروخت CSV ایکسپورٹ',restoreBackup:'بیک اپ بحال کریں',backupHint:'دوسرے موبائل پر استعمال کے لیے بیک اپ فائل وہاں بحال کریں۔',footer:'لال آئس کشمور • حسابات اسی ڈیوائس میں محفوظ ہیں۔',salesTotal:'کل فروخت',received:'وصول شدہ ادائیگیاں',unpaid:'کل بقایا رقم',electricity:'بجلی کا بل',otherExpenses:'دیگر اخراجات',net:'اخراجات کے بعد خالص رقم',noRecords:'کوئی ریکارڈ نہیں ملا۔',delete:'حذف کریں',remove:'نام ہٹائیں',confirmDelete:'کیا یہ ریکارڈ حذف کرنا ہے؟',confirmRestore:'بیک اپ بحال کرنے سے اس ڈیوائس کا موجودہ ریکارڈ تبدیل ہو جائے گا۔',restored:'بیک اپ بحال ہوگیا۔',invalidBackup:'یہ بیک اپ فائل درست نہیں ہے۔',saved:'کامیابی سے محفوظ ہوگیا۔',valid:'براہ کرم درست معلومات درج کریں۔',tooMuch:'وصول رقم فروخت کی کل رقم سے زیادہ نہیں ہوسکتی۔',customerName:'گاہک / ڈیلر',type:'قسم',qty:'تعداد',total:'کل رقم',paid:'وصول',due:'بقایا',amountCol:'رقم',method:'طریقہ',category:'قسم',reference:'حوالہ',salesOutstanding:'فروخت کا بقایا',incomeAfter:'تمام اخراجات کے بعد وصولی',search:'گاہک / ڈیلر تلاش کریں',personPlaceholder:'گاہک یا ڈیلر کا نام',cash:'نقد',bank:'بینک',other:'دیگر',salary:'تنخواہ',repair:'مرمت / دیکھ بھال',fuel:'ایندھن / ٹرانسپورٹ',packing:'پیکنگ کا سامان',food:'کھانا / چائے'}
+en:{subtitle:'Ice Factory Sales & Monthly Accounts',dashboard:'Dashboard',sales:'New Sale',payments:'Payments',bills:'Electricity Bills',expenses:'Expenses',reports:'Reports',dealers:'Dealers',backup:'Backup',recentSales:'Recent Sales',recordSale:'Record Ice Sale',date:'Date',customer:'Customer / Dealer name',iceType:'Ice type',quantity:'Quantity (cans / blocks)',rate:'Rate per unit (Rs.)',receivedNow:'Payment received now (Rs.)',notes:'Notes (optional)',saveSale:'Save Sale',saleHint:'Total = quantity × rate. Unpaid amount is added to customer balance.',salesHistory:'Sales History',receivePayment:'Receive Customer Payment',amountReceived:'Amount received (Rs.)',details:'Details (optional)',savePayment:'Save Payment',paymentHistory:'Payment History',electricityBill:'Electricity Bill / Expense',billDate:'Bill date',month:'Month',billAmount:'Electricity bill amount (Rs.)',billRef:'Bill reference (optional)',saveBill:'Save Bill',electricityBills:'Electricity Bills',addExpense:'Add Factory Expense',expenseCategory:'Expense category',amount:'Amount (Rs.)',paymentMethod:'Payment method',description:'Description',saveExpense:'Save Expense',expenseHistory:'Expense History',monthlyYearly:'Monthly & Yearly Income Report',selectMonth:'Select month',selectYear:'Select year',customerBalances:'Customer / Dealer Balances',dealerList:'Customer / Dealer List',addDealer:'Add dealer / customer name',addName:'Add Name',backupData:'Backup & Data',backupInfo:'Records are saved on this device/browser. Export backups regularly.',downloadBackup:'Download Backup',exportCSV:'Export Sales CSV',restoreBackup:'Restore Backup',backupHint:'To use another phone, download the backup file and restore it there.',footer:'Lal Ice Kashmore • Secure cloud-synced account records.',salesTotal:'Sales total',received:'Payments received',unpaid:'Unpaid balance (all)',electricity:'Electricity bill',otherExpenses:'Other expenses',net:'Net after expenses',noRecords:'No records found.',delete:'Delete',remove:'Remove name',confirmDelete:'Delete this record?',confirmRestore:'Restore backup? This replaces records on this device.',restored:'Backup restored.',invalidBackup:'This backup file is not valid.',saved:'Saved successfully.',valid:'Please enter valid details.',tooMuch:'Payment cannot be greater than sale total.',customerName:'Customer / Dealer',type:'Type',qty:'Qty',total:'Total',paid:'Paid',due:'Due',amountCol:'Amount',method:'Method',category:'Category',reference:'Reference',salesOutstanding:'Sales outstanding',incomeAfter:'Received minus all expenses',search:'Search customer / dealer',personPlaceholder:'Enter person or dealer',cash:'Cash',bank:'Bank',other:'Other',salary:'Salary',repair:'Repair / Maintenance',fuel:'Fuel / Transport',packing:'Packing material',food:'Food / Tea'},
+ur:{subtitle:'برف فیکٹری کی فروخت اور ماہانہ حسابات',dashboard:'ڈیش بورڈ',sales:'نئی فروخت',payments:'ادائیگیاں',bills:'بجلی کے بل',expenses:'اخراجات',reports:'رپورٹس',dealers:'گاہک',backup:'بیک اپ',recentSales:'حالیہ فروخت',recordSale:'برف کی فروخت درج کریں',date:'تاریخ',customer:'گاہک / ڈیلر کا نام',iceType:'برف کی قسم',quantity:'تعداد (کین / بلاک)',rate:'فی یونٹ قیمت (روپے)',receivedNow:'ابھی وصول رقم (روپے)',notes:'نوٹس (اختیاری)',saveSale:'فروخت محفوظ کریں',saleHint:'کل رقم = تعداد × قیمت۔ بقایا رقم گاہک کے کھاتے میں شامل ہوگی۔',salesHistory:'فروخت کا ریکارڈ',receivePayment:'گاہک سے ادائیگی وصول کریں',amountReceived:'وصول شدہ رقم (روپے)',details:'تفصیل (اختیاری)',savePayment:'ادائیگی محفوظ کریں',paymentHistory:'ادائیگیوں کا ریکارڈ',electricityBill:'بجلی کا بل / خرچ',billDate:'بل کی تاریخ',month:'مہینہ',billAmount:'بجلی کے بل کی رقم (روپے)',billRef:'بل حوالہ (اختیاری)',saveBill:'بل محفوظ کریں',electricityBills:'بجلی کے بل',addExpense:'فیکٹری کا خرچ شامل کریں',expenseCategory:'خرچ کی قسم',amount:'رقم (روپے)',paymentMethod:'ادائیگی کا طریقہ',description:'تفصیل',saveExpense:'خرچ محفوظ کریں',expenseHistory:'اخراجات کا ریکارڈ',monthlyYearly:'ماہانہ اور سالانہ آمدنی رپورٹ',selectMonth:'مہینہ منتخب کریں',selectYear:'سال منتخب کریں',customerBalances:'گاہک / ڈیلر کے بقایا جات',dealerList:'گاہک / ڈیلر فہرست',addDealer:'گاہک / ڈیلر کا نام شامل کریں',addName:'نام شامل کریں',backupData:'بیک اپ اور ڈیٹا',backupInfo:'ریکارڈ اسی موبائل یا براؤزر میں محفوظ ہوتے ہیں۔ باقاعدگی سے بیک اپ بنائیں۔',downloadBackup:'بیک اپ ڈاؤن لوڈ کریں',exportCSV:'فروخت CSV ایکسپورٹ',restoreBackup:'بیک اپ بحال کریں',backupHint:'دوسرے موبائل پر استعمال کے لیے بیک اپ فائل وہاں بحال کریں۔',footer:'لال آئس کشمور • حسابات محفوظ کلاؤڈ میں ہم آہنگ ہوتے ہیں۔',salesTotal:'کل فروخت',received:'وصول شدہ ادائیگیاں',unpaid:'کل بقایا رقم',electricity:'بجلی کا بل',otherExpenses:'دیگر اخراجات',net:'اخراجات کے بعد خالص رقم',noRecords:'کوئی ریکارڈ نہیں ملا۔',delete:'حذف کریں',remove:'نام ہٹائیں',confirmDelete:'کیا یہ ریکارڈ حذف کرنا ہے؟',confirmRestore:'بیک اپ بحال کرنے سے اس ڈیوائس کا موجودہ ریکارڈ تبدیل ہو جائے گا۔',restored:'بیک اپ بحال ہوگیا۔',invalidBackup:'یہ بیک اپ فائل درست نہیں ہے۔',saved:'کامیابی سے محفوظ ہوگیا۔',valid:'براہ کرم درست معلومات درج کریں۔',tooMuch:'وصول رقم فروخت کی کل رقم سے زیادہ نہیں ہوسکتی۔',customerName:'گاہک / ڈیلر',type:'قسم',qty:'تعداد',total:'کل رقم',paid:'وصول',due:'بقایا',amountCol:'رقم',method:'طریقہ',category:'قسم',reference:'حوالہ',salesOutstanding:'فروخت کا بقایا',incomeAfter:'تمام اخراجات کے بعد وصولی',search:'گاہک / ڈیلر تلاش کریں',personPlaceholder:'گاہک یا ڈیلر کا نام',cash:'نقد',bank:'بینک',other:'دیگر',salary:'تنخواہ',repair:'مرمت / دیکھ بھال',fuel:'ایندھن / ٹرانسپورٹ',packing:'پیکنگ کا سامان',food:'کھانا / چائے'}
 };
 function tr(k){return T[lang][k]||T.en[k]||k}
 function toggleLanguage(){lang=lang==='en'?'ur':'en';localStorage.setItem('lalIceLanguage',lang);applyLanguage();render()}
@@ -106,7 +187,11 @@ function applyLanguage(){
  document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=tr(el.dataset.i18n));
  $('salesSearch').placeholder=tr('search');$('salePerson').placeholder=tr('personPlaceholder');
 }
-function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function save(){
+ if(currentRole!=='admin'){alert('Viewer accounts cannot change records.');return}
+ localStorage.setItem(KEY,JSON.stringify(db));render();
+ if(cloudReady&&!applyingCloud)cloudDoc.set(cleanData(db)).catch(e=>alert('Cloud save failed: '+e.message))
+}
 function money(n){return 'Rs. '+Number(n||0).toLocaleString('en-PK',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function sum(a,fn){return a.reduce((t,x)=>t+fn(x),0)}
@@ -114,7 +199,7 @@ function balance(name){let sold=sum(db.sales.filter(x=>x.person.toLowerCase()===
 function allNames(){return [...new Set([...db.dealers,...db.sales.map(x=>x.person),...db.payments.map(x=>x.person)])].sort()}
 function table(headers,rows){if(!rows.length)return '<div class="empty">'+tr('noRecords')+'</div>';return '<div class="tablewrap"><table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>'}
 function row(cells){return '<tr>'+cells.map(x=>'<td>'+x+'</td>').join('')+'</tr>'}
-function del(kind,id){if(confirm(tr('confirmDelete'))){db[kind]=db[kind].filter(x=>x.id!==id);save()}}
+function del(kind,id){if(currentRole!=='admin'){alert('Viewer accounts cannot delete records.');return}if(confirm(tr('confirmDelete'))){db[kind]=db[kind].filter(x=>x.id!==id);save()}}
 function updateLists(){$('dealerList').innerHTML=allNames().map(n=>'<option value="'+esc(n)+'">').join('')}
 function render(){
  updateLists();let m=$('dashMonth').value||month,ms=db.sales.filter(x=>x.date.startsWith(m)),mp=db.payments.filter(x=>x.date.startsWith(m)),mb=db.bills.filter(x=>x.month===m),me=db.expenses.filter(x=>x.date.startsWith(m));
@@ -130,12 +215,12 @@ function render(){
  $('dealerTable').innerHTML=table([tr('customerName'),tr('due'),''],allNames().map(n=>row([esc(n),'<b>'+money(balance(n))+'</b>','<button class="smallbtn" onclick="delDealer('+JSON.stringify(n)+')">'+tr('remove')+'</button>'])));
  report();
 }
-function addSale(){let person=$('salePerson').value.trim(),qty=+$('saleQty').value,rate=+$('saleRate').value,paid=+$('salePaid').value||0;if(!person||!qty||rate<0||paid<0){alert(tr('valid'));return}let total=qty*rate;if(paid>total){alert(tr('tooMuch'));return}db.sales.push({id:crypto.randomUUID(),date:$('saleDate').value,person,type:$('saleType').value,qty,rate,total,paid,note:$('saleNote').value});$('saleForm').reset();$('saleDate').value=today;$('salePaid').value=0;save();alert(tr('saved'))}
-function addPayment(){let person=$('payPerson').value.trim(),amount=+$('payAmount').value;if(!person||!amount||amount<=0){alert(tr('valid'));return}db.payments.push({id:crypto.randomUUID(),date:$('payDate').value,person,amount,note:$('payNote').value});$('paymentForm').reset();$('payDate').value=today;save();alert(tr('saved'))}
-function addBill(){let amount=+$('billAmount').value;if(!$('billMonth').value||amount<0||$('billAmount').value===''){alert(tr('valid'));return}db.bills.push({id:crypto.randomUUID(),date:$('billDate').value,month:$('billMonth').value,amount,ref:$('billRef').value});$('billAmount').value='';$('billRef').value='';save();alert(tr('saved'))}
-function addExpense(){let date=$('expenseDate').value,amount=+$('expenseAmount').value,note=$('expenseNote').value.trim();if(!date||!amount||amount<=0||!note){alert(tr('valid'));return}db.expenses.push({id:crypto.randomUUID(),date,category:$('expenseCategory').value,amount,method:$('expenseMethod').value,note});$('expenseForm').reset();$('expenseDate').value=today;save();alert(tr('saved'))}
-function addDealer(){let n=$('dealerName').value.trim();if(n&&!allNames().some(x=>x.toLowerCase()===n.toLowerCase()))db.dealers.push(n);$('dealerName').value='';save()}
-function delDealer(n){if(confirm(tr('confirmDelete'))){db.dealers=db.dealers.filter(x=>x!==n);save()}}
+function addSale(){if(currentRole!=='admin'){alert('Viewer access only.');return}let person=$('salePerson').value.trim(),qty=+$('saleQty').value,rate=+$('saleRate').value,paid=+$('salePaid').value||0;if(!person||!qty||rate<0||paid<0){alert(tr('valid'));return}let total=qty*rate;if(paid>total){alert(tr('tooMuch'));return}db.sales.push({id:crypto.randomUUID(),date:$('saleDate').value,person,type:$('saleType').value,qty,rate,total,paid,note:$('saleNote').value});$('saleForm').reset();$('saleDate').value=today;$('salePaid').value=0;save();alert(tr('saved'))}
+function addPayment(){if(currentRole!=='admin'){alert('Viewer access only.');return}let person=$('payPerson').value.trim(),amount=+$('payAmount').value;if(!person||!amount||amount<=0){alert(tr('valid'));return}db.payments.push({id:crypto.randomUUID(),date:$('payDate').value,person,amount,note:$('payNote').value});$('paymentForm').reset();$('payDate').value=today;save();alert(tr('saved'))}
+function addBill(){if(currentRole!=='admin'){alert('Viewer access only.');return}let amount=+$('billAmount').value;if(!$('billMonth').value||amount<0||$('billAmount').value===''){alert(tr('valid'));return}db.bills.push({id:crypto.randomUUID(),date:$('billDate').value,month:$('billMonth').value,amount,ref:$('billRef').value});$('billAmount').value='';$('billRef').value='';save();alert(tr('saved'))}
+function addExpense(){if(currentRole!=='admin'){alert('Viewer access only.');return}let date=$('expenseDate').value,amount=+$('expenseAmount').value,note=$('expenseNote').value.trim();if(!date||!amount||amount<=0||!note){alert(tr('valid'));return}db.expenses.push({id:crypto.randomUUID(),date,category:$('expenseCategory').value,amount,method:$('expenseMethod').value,note});$('expenseForm').reset();$('expenseDate').value=today;save();alert(tr('saved'))}
+function addDealer(){if(currentRole!=='admin'){alert('Viewer access only.');return}let n=$('dealerName').value.trim();if(n&&!allNames().some(x=>x.toLowerCase()===n.toLowerCase()))db.dealers.push(n);$('dealerName').value='';save()}
+function delDealer(n){if(currentRole!=='admin'){alert('Viewer accounts cannot delete records.');return}if(confirm(tr('confirmDelete'))){db.dealers=db.dealers.filter(x=>x!==n);save()}}
 function report(){
  let m=$('reportMonth').value||month,y=$('reportYear').value||String(new Date().getFullYear());
  let box=(title,ss,pp,bb,ee)=>{let st=sum(ss,x=>x.total),col=sum(ss,x=>x.paid)+sum(pp,x=>x.amount),bill=sum(bb,x=>x.amount),ex=sum(ee,x=>x.amount);return '<h3>'+title+'</h3><div class="grid">'+[[tr('salesTotal'),money(st)],[tr('received'),money(col)],[tr('electricity'),money(bill)],[tr('otherExpenses'),money(ex)],[tr('incomeAfter'),money(col-bill-ex)],[tr('salesOutstanding'),money(st-sum(ss,x=>x.paid))]].map(a=>'<div class="card metric"><small>'+a[0]+'</small><strong>'+a[1]+'</strong></div>').join('')+'</div>'};
@@ -145,7 +230,7 @@ function report(){
 function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function exportBackup(){download(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),'lal-ice-kashmore-backup.json')}
 function exportCSV(){let lines=[['Date','Customer','Ice type','Quantity','Rate','Total','Paid','Due','Notes'],...db.sales.map(x=>[x.date,x.person,x.type,x.qty,x.rate,x.total,x.paid,x.total-x.paid,x.note||''])];let csv=lines.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');download(new Blob([csv],{type:'text/csv'}),'lal-ice-sales.csv')}
-$('restoreFile').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.sales)||!Array.isArray(d.payments)||!Array.isArray(d.bills))throw 0;if(confirm(tr('confirmRestore'))){db={sales:d.sales,payments:d.payments,bills:d.bills,dealers:d.dealers||[],expenses:d.expenses||[]};save();alert(tr('restored'))}}catch(err){alert(tr('invalidBackup'))}};r.readAsText(f);e.target.value=''});
+$('restoreFile').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.sales)||!Array.isArray(d.payments)||!Array.isArray(d.bills))throw 0;if(currentRole!=='admin'){alert('Only Admin can restore backups.');return}if(confirm(tr('confirmRestore'))){db=cleanData(d);save();alert(tr('restored'))}}catch(err){alert(tr('invalidBackup'))}};r.readAsText(f);e.target.value=''});
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('section').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active');render()}));
 ['dashMonth','salesMonth','salesSearch','expenseMonth','reportMonth','reportYear'].forEach(id=>$(id).addEventListener('input',render));
 ['saleDate','payDate','billDate','expenseDate'].forEach(id=>$(id).value=today);
