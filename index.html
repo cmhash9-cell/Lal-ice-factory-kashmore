@@ -148,7 +148,7 @@ auth.onAuthStateChanged(async user=>{
  cloudReady=false;
  if(!user){currentRole=null;showLogin();return}
  try{
-  const roleSnap=await firebase.firestore().collection('users').doc(user.uid).get();
+  const roleSnap=await firebase.firestore().collection('Users').doc(user.uid).get();
   if(!roleSnap.exists||!['admin','viewer'].includes(roleSnap.data().role)){
    await auth.signOut();setLoginError('This account has no valid Admin or Viewer role.');return
   }
