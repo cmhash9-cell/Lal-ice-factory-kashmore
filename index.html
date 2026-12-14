@@ -175,7 +175,7 @@ if (!roleSnap.exists || !['admin','viewer'].includes(roleData.role)) {
    applyingCloud=true;db=remote;localStorage.setItem(KEY,JSON.stringify(db));render();applyingCloud=false;cloudReady=true;$('loginGate').style.display='none';$('logoutBtn').style.display='inline-block';
   },err=>{applyingCloud=false;alert('Cloud sync error: '+err.message)});
  }catch(e){setLoginError('Unable to verify account role: '+e.message);await auth.signOut()}
-});
+});currentRole=roleSnap.data().role;
 const $=id=>document.getElementById(id), today=new Date().toISOString().slice(0,10), month=today.slice(0,7);
 let lang=localStorage.getItem('lalIceLanguage')||'en';
 const T={
