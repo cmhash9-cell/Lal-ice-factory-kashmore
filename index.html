@@ -149,41 +149,61 @@ auth.onAuthStateChanged(async user=>{
  if(!user){currentRole=null;showLogin();return}
  try{
   const roleSnap=await firebase.firestore().collection('Users').doc(user.uid).get();
-const roleData = roleSnap.exists ? roleSnap.data() : null;
-
-if(!roleSnap.exists||!['admin','viewer'].includes(String(roleData.role).trim().toLowerCase())){
-   const errorInfo = 'UID: '+user.uid+' | Document found: '+roleSnap.exists+' | Role: '+(roleData ? JSON.stringify(roleData.role) : 'NOT FOUND');
+  const roleData=roleSnap.exists ? roleSnap.data() : null;
+  const role=roleData && typeof roleData.role==='string' ? roleData.role.trim().toLowerCase() : '';
+  if(!roleSnap.exists || !['admin','viewer'].includes(role)){
+   const errorInfo='UID: '+user.uid+' | Document found: '+roleSnap.exists+' | Role: '+(role || 'NOT FOUND');
    await auth.signOut();
    setLoginError(errorInfo);
    return;
-}
-
-currentRole=roleData.role.trim().toLowerCase();
-applyRoleUI();
-firstCloudSnapshot=true;
-}
   }
-  currentRole=roleSnap.data().role;applyRoleUI();firstCloudSnapshot=true;
+  currentRole=role;
+  applyRoleUI();
+  firstCloudSnapshot=true;
   if(unsubscribeCloud){unsubscribeCloud();unsubscribeCloud=null}
   unsubscribeCloud=cloudDoc.onSnapshot(async snap=>{
-   if(!snap.exists){if(currentRole==='admin')await cloudDoc.set(cleanData(db));return}
-   const remote=cleanData(snap.data());
-   if(firstCloudSnapshot){
-    firstCloudSnapshot=false;
-    if(currentRole==='admin'&&!hasRecords(remote)){
-     if(hasRecords(db)){
-      if(confirm('Cloud records are empty. Upload records currently saved on this phone? Choose Cancel to import the backup supplied earlier.')){
-       await cloudDoc.set(cleanData(db));cloudReady=true;$('loginGate').style.display='none';$('logoutBtn').style.display='inline-block';return
+   try{
+    if(!snap.exists){
+     if(currentRole==='admin') await cloudDoc.set(cleanData(db));
+     return;
+    }
+    const remote=cleanData(snap.data());
+    if(firstCloudSnapshot){
+     firstCloudSnapshot=false;
+     if(currentRole==='admin'&&!hasRecords(remote)){
+      if(hasRecords(db)){
+       if(confirm('Cloud records are empty. Upload records currently saved on this phone? Choose Cancel to keep the cloud empty.')){
+        await cloudDoc.set(cleanData(db));
+        cloudReady=true;
+        $('loginGate').style.display='none';
+        $('logoutBtn').style.display='inline-block';
+        return;
+       }
       }
      }
-     db=cleanData(suppliedBackup);localStorage.setItem(KEY,JSON.stringify(db));
-     await cloudDoc.set(db);render();cloudReady=true;$('loginGate').style.display='none';$('logoutBtn').style.display='inline-block';return
     }
+    applyingCloud=true;
+    db=remote;
+    localStorage.setItem(KEY,JSON.stringify(db));
+    render();
+    applyingCloud=false;
+    cloudReady=true;
+    $('loginGate').style.display='none';
+    $('logoutBtn').style.display='inline-block';
+   }catch(e){
+    applyingCloud=false;
+    alert('Cloud sync error: '+e.message);
    }
-   applyingCloud=true;db=remote;localStorage.setItem(KEY,JSON.stringify(db));render();applyingCloud=false;cloudReady=true;$('loginGate').style.display='none';$('logoutBtn').style.display='inline-block';
-  },err=>{applyingCloud=false;alert('Cloud sync error: '+err.message)});
- }catch(e){setLoginError('Unable to verify account role: '+e.message);await auth.signOut()}
+  },err=>{
+   applyingCloud=false;
+   alert('Cloud sync error: '+err.message);
+  });
+ }catch(e){
+  setLoginError('Unable to verify account role: '+e.message);
+  await auth.signOut();
+ }
 });
+
 const $=id=>document.getElementById(id), today=new Date().toISOString().slice(0,10), month=today.slice(0,7);
 let lang=localStorage.getItem('lalIceLanguage')||'en';
 const T={
