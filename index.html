@@ -149,12 +149,18 @@ auth.onAuthStateChanged(async user=>{
  if(!user){currentRole=null;showLogin();return}
  try{
   const roleSnap=await firebase.firestore().collection('Users').doc(user.uid).get();
-  const roleData = roleSnap.exists ? roleSnap.data() : null;
+const roleData = roleSnap.exists ? roleSnap.data() : null;
+
 if(!roleSnap.exists||!['admin','viewer'].includes(String(roleData.role).trim().toLowerCase())){
    const errorInfo = 'UID: '+user.uid+' | Document found: '+roleSnap.exists+' | Role: '+(roleData ? JSON.stringify(roleData.role) : 'NOT FOUND');
    await auth.signOut();
    setLoginError(errorInfo);
    return;
+}
+
+currentRole=roleData.role.trim().toLowerCase();
+applyRoleUI();
+firstCloudSnapshot=true;
 }
   }
   currentRole=roleSnap.data().role;applyRoleUI();firstCloudSnapshot=true;
