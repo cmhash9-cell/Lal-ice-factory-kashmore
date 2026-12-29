@@ -149,24 +149,32 @@ auth.onAuthStateChanged(async user=>{
  if(!user){currentRole=null;showLogin();return}
  try{
 const roleRef=firebase.firestore().collection('Users').doc(user.uid);
-const roleSnap=await roleRef.get();
 
-const debugInfo =
-'Project: '+firebase.app().options.projectId+
-'\nPath: '+roleRef.path+
-'\nUID: '+user.uid+
-'\nExists: '+roleSnap.exists+
-'\nData: '+JSON.stringify(roleSnap.data());
+try {
+  const roleSnap=await roleRef.get();
 
-setLoginError(debugInfo);
   const roleData=roleSnap.exists ? roleSnap.data() : null;
-  const role=roleData && typeof roleData.role==='string' ? roleData.role.trim().toLowerCase() : '';
+  const role=roleData && typeof roleData.role==='string'
+    ? roleData.role.trim().toLowerCase() : '';
+
+  const debugInfo =
+    'Project: '+firebase.app().options.projectId+
+    '\nPath: '+roleRef.path+
+    '\nUID: '+user.uid+
+    '\nExists: '+roleSnap.exists+
+    '\nData: '+JSON.stringify(roleData);
+
   if(!roleSnap.exists || !['admin','viewer'].includes(role)){
-   const errorInfo='UID: '+user.uid+' | Document found: '+roleSnap.exists+' | Role: '+(role || 'NOT FOUND');
-   await auth.signOut();
-   setLoginError(debugInfo);
-   return;
+    setLoginError(debugInfo);
+    await auth.signOut();
+    return;
   }
+
+} catch(err) {
+  setLoginError('Firestore error: '+err.code+' | '+err.message);
+  await auth.signOut();
+  return;
+}
   currentRole=role;
   applyRoleUI();
   firstCloudSnapshot=true;
