@@ -164,7 +164,7 @@ setLoginError(debugInfo);
   if(!roleSnap.exists || !['admin','viewer'].includes(role)){
    const errorInfo='UID: '+user.uid+' | Document found: '+roleSnap.exists+' | Role: '+(role || 'NOT FOUND');
    await auth.signOut();
-   setLoginError(errorInfo);
+   setLoginError(debugInfo);
    return;
   }
   currentRole=role;
