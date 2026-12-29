@@ -151,7 +151,7 @@ auth.onAuthStateChanged(async user=>{
 const roleRef=firebase.firestore().collection('Users').doc(user.uid);
 
 try {
-  const roleSnap=await roleRef.get();
+   const roleSnap=await roleRef.get({source:'server'});
 
   const roleData=roleSnap.exists ? roleSnap.data() : null;
   const role=roleData && typeof roleData.role==='string'
