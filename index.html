@@ -148,7 +148,8 @@ auth.onAuthStateChanged(async user=>{
  cloudReady=false;
  if(!user){currentRole=null;showLogin();return}
  try{
-  const roleSnap=await firebase.firestore().collection('Users').doc(user.uid).get({source:'server'});
+console.log("Firebase Project:", firebase.app().options.projectId);
+const roleSnap=await firebase.firestore().collection('Users').doc(user.uid).get();
   const roleData=roleSnap.exists ? roleSnap.data() : null;
   const role=roleData && typeof roleData.role==='string' ? roleData.role.trim().toLowerCase() : '';
   if(!roleSnap.exists || !['admin','viewer'].includes(role)){
