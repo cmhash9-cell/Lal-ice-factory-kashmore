@@ -152,6 +152,7 @@ const roleRef=firebase.firestore().collection('Users').doc(user.uid);
 
 try {
    const roleSnap=await roleRef.get({source:'server'});
+console.log('VIEWER ROLE READ:', roleSnap.exists, roleSnap.ref.path, roleSnap.data());
 
   const roleData=roleSnap.exists ? roleSnap.data() : null;
   const role=roleData && typeof roleData.role==='string'
