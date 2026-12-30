@@ -153,7 +153,10 @@ const roleRef=firebase.firestore().collection('Users').doc(user.uid);
 try {
   console.log('AUTH UID:', auth.currentUser.uid);
 console.log('AUTH EMAIL:', auth.currentUser.email);
-   const roleSnap=await roleRef.get({source:'server'});
+const roleSnap=await firebase.firestore()
+  .collection('Users')
+  .doc(auth.currentUser.uid)
+  .get({source:'server'});
 console.log('VIEWER ROLE READ:', roleSnap.exists, roleSnap.ref.path, roleSnap.data());
 
   const roleData=roleSnap.exists ? roleSnap.data() : null;
